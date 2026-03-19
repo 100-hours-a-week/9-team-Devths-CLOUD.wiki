@@ -13,7 +13,7 @@
 ## 2. 스프린트별 구현 문서
 > 과제 요구사항에 맞춰 작성된 구현 회고 문서들입니다. (제목 클릭 시 상세 페이지로 이동)
 
-### 📄 [[V1] 빅뱅 배포 기반 단일 인스턴스 구현](https://github.com/100-hours-a-week/9-team-Devths-CLOUD/wiki/Big-Bang)
+### 📄 [[V1] 빅뱅 배포 기반 단일 인스턴스 구현](https://github.com/100-hours-a-week/9-team-Devths-CLOUD/wiki/EC2)
 
 ### 📄 [[V2] ASG 기반 멀티 인스턴스 구현](https://github.com/100-hours-a-week/9-team-Devths-CLOUD/wiki/ASG)
 
