@@ -1,5 +1,8 @@
 # ☁️ Cloud & Monitoring 설계 및 구현 문서
-← [홈화면 이동하기](https://github.com/100-hours-a-week/9-team-Devths-CLOUD/wiki) 
+> 🔙 [홈으로 이동](https://github.com/100-hours-a-week/9-team-Devths-CLOUD/wiki)
+
+<br>
+
 
 ## 1. 스프린트별 구현 문서
 > 과제 요구사항에 맞춰 작성된 구현 회고 문서들입니다. (제목 클릭 시 상세 페이지로 이동)
