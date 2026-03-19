@@ -9,6 +9,7 @@
 
 ## 2. 부하테스트 문서
 > 과제 요구사항에 맞춰 작성된 구현 회고 문서들입니다. (제목 클릭 시 상세 페이지로 이동)
+### 📄 [[공통] SLI/SLO 지표](https://github.com/100-hours-a-week/9-team-Devths-CLOUD/wiki/SLI-SLO)
 ### 📄 [[V1] 부하테스트](https://github.com/100-hours-a-week/9-team-Devths-CLOUD/wiki/V1-LoadTest)
 ### 📄 [[V2] 부하테스트](https://github.com/100-hours-a-week/9-team-Devths-CLOUD/wiki/V2-LoadTest)
 
