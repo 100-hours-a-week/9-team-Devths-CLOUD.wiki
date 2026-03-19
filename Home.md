@@ -74,7 +74,7 @@
 
 * SSM, IAM 기반 접근 제어 <br>
 * 부하 테스트 및 장애 대응 전략 <br>
-* DB 마이그레이션 및 트러블슈팅 기록 포함 <br>
+* DB 마이그레이션 기록 포함 <br>
 
 📄 [운영 전략 상세 문서](https://github.com/100-hours-a-week/9-team-Devths-CLOUD/wiki/Operations/) <br>
 
