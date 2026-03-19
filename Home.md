@@ -36,7 +36,7 @@
 
 > 인프라 구조와 기술 선택, 그리고 V1에서 V3까지의 인프라 진화 과정을 정리한 영역임. <br>
 
-* EC2, Docker, Kubernetes 도입 과정 정리 <br>
+* EC2, Docker, Terraform, Kubernetes 도입 과정 정리 <br>
 * 네트워크 및 인프라 구조 설계 내용 포함 <br>
 * V1 → V2 → V3 인프라 변화 과정 포함 <br>
 
