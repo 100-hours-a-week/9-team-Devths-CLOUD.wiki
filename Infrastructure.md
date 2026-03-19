@@ -5,13 +5,9 @@
 
 ### 📄 [[Step 1] Big Bang 방식 수작업 배포 설계](https://github.com/100-hours-a-week/9-team-Devths-CLOUD/wiki/Big-Bang)
 
-### 📄 [[Step 2] CI(지속적 통합) 파이프라인 구축 설계](https://github.com/100-hours-a-week/9-team-Devths-CLOUD/wiki/CI)
+### 📄 [[Step 2] Docker 컨테이너화 배포](https://github.com/100-hours-a-week/9-team-Devths-CLOUD/wiki/Docker)
 
-### 📄 [[Step 3] CD(지속적 배포) 파이프라인 구축 설계](https://github.com/100-hours-a-week/9-team-Devths-CLOUD/wiki/CD)
-
-### 📄 [[Step 4] Docker 컨테이너화 배포](https://github.com/100-hours-a-week/9-team-Devths-CLOUD/wiki/Docker)
-
-### 📄 [[Step 5] Kubeadm 오케스트레이션 설계](https://github.com/100-hours-a-week/9-team-Devths-CLOUD/wiki/Kubeadm)
+### 📄 [[Step 3] Kubeadm 오케스트레이션 설계](https://github.com/100-hours-a-week/9-team-Devths-CLOUD/wiki/Kubeadm)
 <br> 
 
 ## 2. 스프린트별 구현 문서
