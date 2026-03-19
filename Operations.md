@@ -2,7 +2,8 @@
 
 ## 1. 마이그레이션 문서
 > 과제 요구사항에 맞춰 작성된 구현 회고 문서들입니다. (제목 클릭 시 상세 페이지로 이동)
-### 📄 [DB 무중단 마이그레이션](https://github.com/100-hours-a-week/9-team-Devths-CLOUD/wiki/Migration)
+### 📄 [DMS 기반 DB 무중단 마이그레이션](https://github.com/100-hours-a-week/9-team-Devths-CLOUD/wiki/DMS-Migration)
+### 📄 [PG_Dump DB 무중단 마이그레이션](https://github.com/100-hours-a-week/9-team-Devths-CLOUD/wiki/Dump-Migration)
 
 <br>
 
