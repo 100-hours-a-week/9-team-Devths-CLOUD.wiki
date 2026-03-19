@@ -9,7 +9,7 @@
 
 > 현재 서비스가 운영되고 있는 최종 인프라 구조임. <br>
 
-![Architecture Diagram](https://placehold.co/600x400?text=Insert+Architecture+Diagram)
+<img width="450" height="600" alt="image" src="https://github.com/user-attachments/assets/b4686857-4310-4616-b7b8-a9f844bf9e06" />
 
 ### 핵심 요약
 
