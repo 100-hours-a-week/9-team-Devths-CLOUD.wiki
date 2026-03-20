@@ -172,7 +172,7 @@ ArgoCD 자동 Sync
 * 검증 환경 <br>
 * 수동 승인 후 Sync <br>
 
-### Prod (확장 예정)
+### Prod
 
 * 안정성 최우선 <br>
 * 승인 기반 배포 <br>
