@@ -20,6 +20,6 @@
 
 ### 📄 [[V2] ASG 기반 멀티 인스턴스 구현](https://github.com/100-hours-a-week/9-team-Devths-CLOUD/wiki/ASG)
 
-### 📄 [[V3] Kubeadm 구현](https://github.com/100-hours-a-week/9-team-Devths-CLOUD/wiki/Kubeadm)
+### 📄 [[V3] Kubeadm 구현](https://github.com/100-hours-a-week/9-team-Devths-CLOUD/wiki/K8s)
 
 <br> 
