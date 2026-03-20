@@ -73,7 +73,6 @@
 ### App of Apps 구조
 
 ```
-.
 ├── applications
 │   ├── dev
 │   │   ├── ai.yaml
@@ -92,6 +91,10 @@
 
 * 서비스가 커질수록 Application 개수가 증가함 <br>
 * 하나의 root에서 전체를 관리하여 운영 복잡도를 줄임 <br>
+
+<img width="850" height="500" alt="스크린샷 2026-03-16 19 32 50" src="https://github.com/user-attachments/assets/43fcf7cb-0a7b-49c3-b126-e4f07b17da14" />
+
+* root-app을 등록하게되면, 모든 서비스가 다 등록되는 구조
 
 ---
 
