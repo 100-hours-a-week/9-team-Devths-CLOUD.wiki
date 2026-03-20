@@ -28,6 +28,8 @@ V2 LoadTest의 핵심 목표는 세 가지로 정리할 수 있음.<br>
 
 ## 3. 외부 의존성 Lock 방지를 위해 WireMock을 사용한 이유<br>
 
+<img width="1150" height="430" alt="image" src="https://github.com/user-attachments/assets/fdd480fd-2d36-41d7-8f88-ebafcd56f78a" />
+
 이번 부하 테스트에서는 Gemini, Google OAuth2 인증과 같은 외부 연동 구간에 대해 WireMock을 활용하여 테스트를 수행함.<br>
 
 이 결정은 단순 편의 목적이 아니라, 우리 서비스 기준에서 반드시 필요한 설계임.<br>
@@ -38,7 +40,7 @@ V2 LoadTest의 핵심 목표는 세 가지로 정리할 수 있음.<br>
 
 따라서 V2에서는 외부 인증과 AI 응답을 WireMock으로 고정된 응답 패턴으로 대체하여, 외부 lock이나 quota 문제 없이 내부 애플리케이션이 어느 수준까지 안정적으로 처리 가능한지 검증하도록 구성함.<br>
 
-이 방식은 우리 서비스에 특히 적합함. 왜냐하면 현재 구조상 Google OAuth2와 Gemini는 사용자 경험상 중요하지만, 부하 테스트의 1차 목적은 외부 SaaS 성능이 아니라 Spring Boot 서버, FastAPI 서버, Redis, DB, WebSocket 계층이 실제로 얼마나 견디는지를 검증하는 데 있기 때문임.<br>
+이 방식은 우리 서비스에 특히 적합함. 왜냐하면 현재 구조상 Google OAuth2와 Gemini는 사용자 경험상 중요하지만, 부하 테스트의 1차 목적은 외부 SaaS 성능이 아니라 Spring Boot 서버, Redis, DB, WebSocket 계층이 실제로 얼마나 견디는지를 검증하는 데 있기 때문임.<br>
 
 즉 WireMock 도입은 테스트를 단순화한 것이 아니라, 측정 대상을 외부가 아닌 우리 서비스 내부로 정확히 고정한 조치임.<br>
 
