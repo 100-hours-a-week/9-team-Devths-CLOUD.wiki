@@ -28,7 +28,7 @@ V2 LoadTest의 핵심 목표는 세 가지로 정리할 수 있음.<br>
 
 ## 3. 외부 의존성 Lock 방지를 위해 WireMock을 사용한 이유<br>
 
-<img width="1000" height="400" alt="image" src="https://github.com/user-attachments/assets/fdd480fd-2d36-41d7-8f88-ebafcd56f78a" />
+<img width="1100" height="420" alt="image" src="https://github.com/user-attachments/assets/fdd480fd-2d36-41d7-8f88-ebafcd56f78a" />
 
 이번 부하 테스트에서는 Gemini, Google OAuth2 인증과 같은 외부 연동 구간에 대해 WireMock을 활용하여 테스트를 수행함.<br>
 
