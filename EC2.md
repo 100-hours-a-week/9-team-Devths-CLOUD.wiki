@@ -1,51 +1,52 @@
 <details open>
 <summary><b>목차</b> (펼치기/접기)</summary>
-* 1. V1 목표 정의<br>
-* 2. 현재 아키텍처 요약(V1 진행상황 기준)<br>
-* 3. EC2 내부 서비스 구성(Prod / NonProd 공통)<br>
-* 4. 운영 접근 및 감사 로그(SSM 세션 로그 + 로그 그룹 분리)<br>
-* 5. 비속어 탐지·처리 및 보안 모니터링(CloudWatch → SNS/Lambda → Discord)<br>
-* 6. 배포 파이프라인 및 배포 이력 기록(GitHub Actions → S3 Artifact → CodeDeploy)<br>
-* 7. 운영(Prod) 수동 트리거 배포 흐름 추가<br>
-* 8. 스토리지 및 아티팩트 관리(S3)<br>
-* 9. V1 기준 달성 항목 정리(진행상황)<br>
-* 10. 다음 단계 제안(V2 전환 방향)<br>
-</details>
 
+- [1. V1 목표 정의](#1-v1-목표-정의)
+- [2. 현재 아키텍처](#2-현재-아키텍처)
+- [3. EC2 내부 서비스 구성](#3-ec2-내부-서비스-구성prod--nonprod-공통)
+- [4. 운영 접근 및 감사 로그](#4-운영-접근-및-감사-로그ssm-세션-로그--로그-그룹-분리)
+- [5. 위험-명령어-탐지처리-및-보안-모니터링](#5-위험-명령어-탐지처리-및-보안-모니터링cloudwatch--snslambda--discord)
+- [6. 배포-파이프라인-및-배포-이력-기록](#6-배포-파이프라인-및-배포-이력-기록github-actions--s3-artifact--codedeploy)
+- [7. 운영prod-수동-트리거](#7-운영prod-수동-트리거-배포-흐름-추가)
+- [8. 스토리지-및-아티팩트-관리](#8-스토리지-및-아티팩트-관리s3)
+- [9. 달성-항목-정리진행상황](#9-v1-기준-달성-항목-정리진행상황)
+- [10. 다음-단계-제안](#10-다음-단계-제안v2-전환-방향)
+
+</details>
 <br>
 
 ## 1. V1 목표 정의<br>
 
-V1에서는 기능 개발 속도와 운영 단순성을 우선하여 **“배포 가능한 서비스 형태 + 운영 관찰 가능성(Observability)의 최소 기준”**을 달성하는 것을 목표로 함.<br>
-서비스는 개인 포트폴리오/이력서 기반 채용 비서 AI이며, 커뮤니티·채팅·챗봇·캘린더 기능을 제공함.<br>
-구성요소는 Next.js(프런트), Spring Boot(백엔드), FastAPI(vLLM 기반 AI)로 분리하여 운영함.<br>
+V1에서는 기능 개발 속도와 운영 단순성을 우선하여 **“배포 가능한 서비스 형태 + 운영 관찰 가능성(Observability)의 최소 기준”**을 달성하는 것을 목표로 함. 
+서비스는 개인 포트폴리오/이력서 기반 채용 비서 AI이며, 커뮤니티·채팅·챗봇·캘린더 기능을 제공함.
+구성요소는 Next.js(프런트), Spring Boot(백엔드), FastAPI(vLLM 기반 AI)로 분리하여 운영함.
 
 <br>
 
 ## 2. 현재 아키텍처 <br>
 <img width="1034" height="770" alt="image" src="https://github.com/user-attachments/assets/e735d1a6-a44a-4af6-990a-509d60812246" />
 
-현재는 **Prod_VPC / NonProd_VPC를 분리**하여 환경 간 격리를 달성함.<br>
-각 VPC는 **Public Subnet 1개 + EC2 1대**로 구성되어 단일 노드에서 서비스 컴포넌트를 운영함.<br>
-외부 트래픽은 **Route 53 → (각 VPC의 Internet Gateway) → EC2(Nginx)** 흐름으로 유입됨.<br>
-운영 관점에서는 **SSM 기반 접근 통제 + CloudWatch 중심 모니터링 + Discord 알림 + 배포 이력 기록**을 통해 “사람이 직접 들어가서 확인하는 운영”을 줄이는 방향으로 구성함.<br>
+현재는 **Prod_VPC / NonProd_VPC를 분리**하여 환경 간 격리를 달성함.
+각 VPC는 **Public Subnet 1개 + EC2 1대**로 구성되어 단일 노드에서 서비스 컴포넌트를 운영함.
+외부 트래픽은 **Route 53 → (각 VPC의 Internet Gateway) → EC2(Nginx)** 흐름으로 유입됨.
+운영 관점에서는 **SSM 기반 접근 통제 + CloudWatch 중심 모니터링 + Discord 알림 + 배포 이력 기록**을 통해 “사람이 직접 들어가서 확인하는 운영”을 줄이는 방향으로 구성함.
 
 <br>
 
-## 3. EC2 내부 서비스 구성(Prod / NonProd 공통)<br>
+## 3. EC2 내부 서비스 구성(Prod / NonProd 공통)
 
-각 환경의 EC2에는 아래 구성요소가 배치됨.<br>
+각 환경의 EC2에는 아래 구성요소가 배치됨.
 
-* **Nginx(80, 443)**: 외부 트래픽 단일 진입점 역할을 수행함.<br>
-* **Next.js(3000)**: 사용자 웹 UI를 제공함.<br>
-* **Spring Boot(8080)**: API 서버로서 인증/비즈니스 로직/커뮤니티·채팅·캘린더의 코어 기능을 처리함.<br>
-* **Spring Boot Blue/Green(8080)**: 무중단 배포 전환을 위해 Blue/Green 구성을 적용함.<br>
-* **FastAPI(8000)**: AI 기능(vLLM 기반 추론 포함) 및 챗봇 연동 기능을 처리함.<br>
-* **PostgreSQL(5432)**: 서비스 데이터 저장소로 사용함(현재 동일 인스턴스 내 구성임).<br>
-* **ChromaDB**: AI 기능의 벡터 저장소로 사용하며 FastAPI와 연동됨.<br>
+* **Nginx(80, 443)**: 외부 트래픽 단일 진입점 역할을 수행함.
+* **Next.js(3000)**: 사용자 웹 UI를 제공함.
+* **Spring Boot(8080)**: API 서버로서 인증/비즈니스 로직/커뮤니티·채팅·캘린더의 코어 기능을 처리함.
+* **Spring Boot Blue/Green(8080)**: 무중단 배포 전환을 위해 Blue/Green 구성을 적용함.
+* **FastAPI(8000)**: AI 기능(vLLM 기반 추론 포함) 및 챗봇 연동 기능을 처리함.
+* **PostgreSQL(5432)**: 서비스 데이터 저장소로 사용함(현재 동일 인스턴스 내 구성임).
+* **ChromaDB**: AI 기능의 벡터 저장소로 사용하며 FastAPI와 연동됨.
 
-도메인 라우팅은 Nginx 리버스 프록시로 분기하여 서비스 URL을 분리함.<br>
-(예: `www.* → Next.js`, `api.* → Spring Boot`, `ai.* → FastAPI` 형태로 구성함.)<br>
+도메인 라우팅은 Nginx 리버스 프록시로 분기하여 서비스 URL을 분리함.
+(예: `www.* → Next.js`, `api.* → Spring Boot`, `ai.* → FastAPI` 형태로 구성함.)
 
 <br>
 
