@@ -61,7 +61,7 @@
 > 서비스 상태를 수집하고 시각화하는 모니터링 체계를 정리한 영역임. <br>
 
 * CloudWatch, Prometheus, Grafana 활용 방식 정리 <br>
-* SLI/SLO 및 운영 지표 관리 내용 포함 <br>
+* SLI/SLO 및 부하 테스트 내용 포함 <br>
 * V1 → V2 → V3 모니터링 변화 과정 포함 <br>
 
 📄 [모니터링 상세 문서](https://github.com/100-hours-a-week/9-team-Devths-CLOUD/wiki/Monitoring/) <br>
@@ -73,7 +73,7 @@
 > 안정적인 운영을 위한 보안, 장애 대응, 부하 테스트, 마이그레이션 내용을 정리한 영역임. <br>
 
 * SSM, IAM 기반 접근 제어 <br>
-* 부하 테스트 및 장애 대응 전략 <br>
+* 장애 대응 전략 <br>
 * DB 마이그레이션 기록 포함 <br>
 
 📄 [운영 전략 상세 문서](https://github.com/100-hours-a-week/9-team-Devths-CLOUD/wiki/Operations/) <br>
